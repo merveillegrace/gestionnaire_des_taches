@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gestionnaire de tâches</title>
+    <meta
+      name="description"
+      content="Mini-application pour ajouter, filtrer et suivre des tâches, directement dans le navigateur."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c4552a'/%3E%3Cpath d='M8 16.5l5 5 11-12' fill='none' stroke='%23fffdf8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow" id="today"></p>
+        <h1>Gestionnaire de tâches</h1>
+        <p class="lede">
+          Notez ce qu’il reste à faire, marquez ce qui est terminé, et retrouvez
+          votre liste au prochain passage — tout reste dans ce navigateur.
+        </p>
+      </header>
+
+      <section class="composer" aria-labelledby="composer-title">
+        <h2 id="composer-title" class="visually-hidden">Nouvelle tâche</h2>
+        <form id="task-form">
+          <label class="field grow">
+            <span>Tâche</span>
+            <input
+              id="task-title"
+              name="title"
+              type="text"
+              maxlength="140"
+              required
+              placeholder="Ex. Envoyer le compte rendu"
+              autocomplete="off"
+            />
+          </label>
+          <label class="field">
+            <span>Priorité</span>
+            <select id="task-priority" name="priority">
+              <option value="normal">Normale</option>
+              <option value="high">Haute</option>
+              <option value="low">Basse</option>
+            </select>
+          </label>
+          <button type="submit" class="primary">Ajouter</button>
+        </form>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </section>
+
+      <section class="board" aria-labelledby="list-title">
+        <div class="toolbar">
+          <h2 id="list-title">Liste</h2>
+          <div class="filters" role="group" aria-label="Filtrer les tâches">
+            <button type="button" data-filter="all" aria-pressed="true">
+              Toutes <span data-count="all">0</span>
+            </button>
+            <button type="button" data-filter="active" aria-pressed="false">
+              À faire <span data-count="active">0</span>
+            </button>
+            <button type="button" data-filter="done" aria-pressed="false">
+              Terminées <span data-count="done">0</span>
+            </button>
+          </div>
+          <label class="search">
+            <span class="visually-hidden">Rechercher une tâche</span>
+            <input id="search" type="search" placeholder="Rechercher" />
+          </label>
+        </div>
+
+        <div class="progress" id="progress" aria-live="polite"></div>
+        <ul id="task-list" class="task-list"></ul>
+        <p id="empty" class="empty" hidden></p>
+
+        <div class="footer-actions">
+          <button type="button" id="clear-done" class="ghost">
+            Effacer les terminées
+          </button>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
